@@ -1,0 +1,320 @@
+/* ============================================
+   STYLES CSS - CARTE SAINT-VALENTIN
+   ============================================ */
+
+/* RÉINITIALISATION DE BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ============================================
+   CONTENEUR PRINCIPAL
+   ============================================ */
+.container {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.8s ease;
+}
+
+/* ARRIÈRE-PLAN INITIAL (FOND NOIR) */
+.container {
+    background: #1a1a2e;
+}
+
+/* ARRIÈRE-PLAN DE SUCCÈS (FOND ROUGE/ROSE) */
+.container.success {
+    background: linear-gradient(135deg, #ff6b9d 0%, #ff4757 100%) !important;
+}
+
+/* ============================================
+   EN-TÊTE
+   ============================================ */
+.header {
+    position: absolute;
+    top: 8%;
+    text-align: center;
+    color: white;
+    z-index: 10;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* ============================================
+   CARTE PRINCIPALE
+   ============================================ */
+.card {
+    background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 100%); /* COULEUR DE LA CARTE */
+    border-radius: 30px;
+    padding: 60px 50px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    text-align: center;
+    position: relative;
+    max-width: 500px;
+    width: 90%;
+}
+
+/* ============================================
+   PERSONNAGE
+   ============================================ */
+.character {
+    margin: 30px 0;
+    position: relative;
+}
+
+.character-drawing {
+    font-size: 8rem; /* TAILLE DU PERSONNAGE */
+    line-height: 1;
+}
+
+/* BULLE DE DIALOGUE */
+.speech-bubble {
+    background: white;
+    border-radius: 20px;
+    padding: 20px 30px;
+    margin: 20px auto;
+    position: relative;
+    max-width: 300px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* TRIANGLE DE LA BULLE */
+.speech-bubble:after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-top: 20px solid white;
+}
+
+.speech-bubble p {
+    font-size: 1.2rem; /* TAILLE DU TEXTE DANS LA BULLE */
+    color: #333;
+    font-weight: 600;
+}
+
+/* ============================================
+   BOUTONS
+   ============================================ */
+.buttons {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 1.3rem; /* TAILLE DU TEXTE DES BOUTONS */
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    text-transform: uppercase;
+}
+
+/* BOUTON YES (ROSE) */
+.btn-yes {
+    background: linear-gradient(135deg, #ff6b9d 0%, #ff8fab 100%);
+    color: white;
+}
+
+.btn-yes:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(255,107,157,0.4);
+}
+
+/* BOUTON NO (GRIS) */
+.btn-no {
+    background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+    color: #666;
+    position: relative;
+}
+
+.btn-no:hover {
+    transform: scale(0.95);
+}
+
+/* ============================================
+   COEURS FLOTTANTS
+   ============================================ */
+.hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    font-size: 2rem;
+    animation: float 4s ease-in-out infinite;
+    opacity: 0.7;
+}
+
+/* ANIMATION DE FLOTTEMENT DES COEURS */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.7;
+    }
+    50% {
+        transform: translateY(-20px) rotate(10deg);
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   ÉTOILES SCINTILLANTES
+   ============================================ */
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    color: gold; /* COULEUR DES ÉTOILES */
+    font-size: 1.5rem;
+    animation: twinkle 1.5s ease-in-out infinite;
+}
+
+/* ANIMATION DE SCINTILLEMENT */
+@keyframes twinkle {
+    0%, 100% { 
+        opacity: 0; 
+        transform: scale(0); 
+    }
+    50% { 
+        opacity: 1; 
+        transform: scale(1); 
+    }
+}
+
+/* ============================================
+   ÉCRAN DE SUCCÈS
+   ============================================ */
+.success-screen {
+    display: none;
+    text-align: center;
+    z-index: 100;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.success-screen.active {
+    display: block;
+}
+
+.container.success .header {
+    display: none;
+}
+
+.container.success .card {
+    display: none;
+}
+
+.success-message {
+    font-size: 2.5rem; /* TAILLE DU MESSAGE DE SUCCÈS */
+    color: rgb(148, 5, 5);
+    font-weight: bold;
+    margin-top: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.flying-character {
+    position: absolute;
+    display: inline-block;
+    animation: fly 4s ease-in-out infinite;
+}
+
+
+
+/* ANIMATION DE VOL */
+@keyframes fly {
+    0%, 100% {
+        transform: translateY(0) rotate(-10deg);
+    }
+    50% {
+        transform: translateY(-30px) rotate(10deg);
+    }
+}
+
+/* ============================================
+   IMAGES SCINTILLANTES (ÉTOILES)
+   ============================================ */
+.twinkle-star {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    animation: twinkle 1.5s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ============================================
+   RESPONSIVE (MOBILE)
+   ============================================ */
+@media (max-width: 600px) {
+    .title {
+        font-size: 2rem;
+    }
+    .card {
+        padding: 40px 30px;
+    }
+    .character-drawing {
+        font-size: 6rem;
+    }
+    .speech-bubble p {
+        font-size: 1rem;
+    }
+    .btn {
+        padding: 12px 30px;
+        font-size: 1.1rem;
+    }
+}
